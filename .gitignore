@@ -1,0 +1,12 @@
+# Rust build artifacts
+/target/
+
+# Compiler-generated library files
+*.rlib
+*.dll
+*.dylib
+*.so
+*.exe
+
+# Internal tooling working directories
+/.sisyphus/

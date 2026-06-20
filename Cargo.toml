@@ -1,0 +1,48 @@
+[package]
+name = "conway"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Terminal Conway's Game of Life with a pure-functional core"
+documentation = "https://docs.rs/conway"
+license = "MIT"
+keywords = ["conway", "game-of-life", "terminal", "tui", "cellular-automata"]
+categories = ["command-line-utilities", "games", "simulation"]
+repository = "https://example.com/conway"
+readme = "README.md"
+
+[[bin]]
+name = "conway"
+path = "src/main.rs"
+
+[lib]
+name = "conway"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rand = "0.8"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+crossterm = "0.28"
+clap = { version = "4.5", features = ["derive"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+getrandom = { version = "0.2", features = ["js"] }
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "step"
+harness = false
+
+[[bench]]
+name = "render"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

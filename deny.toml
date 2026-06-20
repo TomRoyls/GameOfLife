@@ -1,0 +1,55 @@
+# cargo-deny configuration.
+# Run with: `cargo deny check` (install via `cargo install cargo-deny`).
+# Verifies licenses, security advisories (RUSTSEC), banned crates, and
+# duplicate dependency versions against the policies below.
+
+[graph]
+all-features = true
+
+[advisories]
+# Fail the build on any RUSTSEC advisory that affects a dependency.
+db-urls = ["https://github.com/rustsec/advisory-db"]
+vulnerability = "deny"
+unmaintained = "warn"
+yanked = "deny"
+notice = "warn"
+ignore = []
+
+[licenses]
+# Allow common permissive licenses; reject unknown / copyleft without
+# explicit clearance.
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-DFS-2016",
+    "Unicode-3.0",
+    "Zlib",
+    "CC0-1.0",
+    "Unlicense",
+]
+confidence-threshold = 0.93
+# Allow specific crates whose LICENSE is non-standard but acceptable.
+exceptions = []
+
+[bans]
+# Warn on multiple versions of the same crate; deny duplicated entries.
+multiple-versions = "warn"
+wildcards = "warn"
+highlight = "all"
+allow = []
+deny = []
+skip = []
+skip-tree = []
+
+[sources]
+# Only allow crates from crates.io by default; unknown registries and
+# git deps require explicit allow-listing.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
